@@ -45,8 +45,8 @@ public class AuthController : ControllerBase
     /// Authenticate and receive a JWT token.
     /// </summary>
     /// <remarks>
-    /// Sample credentials (set in appsettings.json under ApiCredentials):
-    /// Username: admin | Password: BookShelf2024!
+    /// Credentials come from ApiCredentials:Username and ApiCredentials:Password,
+    /// set with user-secrets in development or environment variables elsewhere.
     /// </remarks>
     [HttpPost("login")]
     [AllowAnonymous]
@@ -56,6 +56,10 @@ public class AuthController : ControllerBase
     {
         var validUsername = _configuration["ApiCredentials:Username"];
         var validPassword = _configuration["ApiCredentials:Password"];
+
+        // Unset credentials must never match an empty request.
+        if (string.IsNullOrEmpty(validUsername) || string.IsNullOrEmpty(validPassword))
+            return Unauthorized(new { message = "Invalid credentials." });
 
         if (request.Username != validUsername || request.Password != validPassword)
             return Unauthorized(new { message = "Invalid credentials." });

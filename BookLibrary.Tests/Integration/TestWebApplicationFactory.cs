@@ -17,6 +17,10 @@ namespace BookLibrary.Tests.Integration;
 /// </summary>
 public class TestWebApplicationFactory : WebApplicationFactory<Program>
 {
+    // Generated per test run, so no working credentials live in source control.
+    public const string Username = "test-user";
+    public static readonly string Password = Guid.NewGuid().ToString("N");
+
     // Keep the connection open for the lifetime of the factory so the
     // in-memory SQLite database persists across requests.
     private readonly SqliteConnection _connection = new("DataSource=:memory:");
@@ -24,6 +28,10 @@ public class TestWebApplicationFactory : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         _connection.Open();
+
+        builder.UseSetting("Jwt:Key", Guid.NewGuid().ToString("N") + Guid.NewGuid().ToString("N"));
+        builder.UseSetting("ApiCredentials:Username", Username);
+        builder.UseSetting("ApiCredentials:Password", Password);
 
         builder.ConfigureServices(services =>
         {

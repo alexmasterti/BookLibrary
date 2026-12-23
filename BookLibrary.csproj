@@ -4,6 +4,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>8d6d0d31-d891-4ed1-8253-8df37bf8a118</UserSecretsId>
   </PropertyGroup>
 
   <!-- Exclude test project files from main project compilation -->

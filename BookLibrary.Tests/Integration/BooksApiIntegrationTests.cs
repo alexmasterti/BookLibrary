@@ -26,7 +26,7 @@ public class BooksApiIntegrationTests : IClassFixture<TestWebApplicationFactory>
     private async Task AuthenticateAsync()
     {
         var response = await _client.PostAsJsonAsync("/api/auth/login",
-            new { username = "admin", password = "BookShelf2024!" });
+            new { username = TestWebApplicationFactory.Username, password = TestWebApplicationFactory.Password });
         response.EnsureSuccessStatusCode();
         var result = await response.Content.ReadFromJsonAsync<LoginResponse>();
         _client.DefaultRequestHeaders.Authorization =
@@ -37,7 +37,7 @@ public class BooksApiIntegrationTests : IClassFixture<TestWebApplicationFactory>
     public async Task Login_ValidCredentials_ReturnsToken()
     {
         var response = await _client.PostAsJsonAsync("/api/auth/login",
-            new { username = "admin", password = "BookShelf2024!" });
+            new { username = TestWebApplicationFactory.Username, password = TestWebApplicationFactory.Password });
 
         response.EnsureSuccessStatusCode();
         var result = await response.Content.ReadFromJsonAsync<LoginResponse>();

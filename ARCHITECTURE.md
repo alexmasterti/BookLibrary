@@ -1176,7 +1176,8 @@ services:
 5. Automatically provisions a TLS certificate
 
 **Environment variables on Railway:**
-- `Jwt__Key` — JWT signing secret
+- `Jwt__Key` — JWT signing secret (required, 32+ characters)
+- `ApiCredentials__Username` and `ApiCredentials__Password` — API login
 - `Anthropic__ApiKey` — AI recommendations key
 - `ASPNETCORE_ENVIRONMENT=Production` — enables HSTS, disables Swagger UI
 

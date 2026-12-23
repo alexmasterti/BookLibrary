@@ -10,6 +10,9 @@ services:
       - "8080:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
+      - Jwt__Key=${JWT_KEY:?Set JWT_KEY to a random value of 32 or more characters}
+      - ApiCredentials__Username=${API_USERNAME:?Set API_USERNAME}
+      - ApiCredentials__Password=${API_PASSWORD:?Set API_PASSWORD}
       - Anthropic__ApiKey=${ANTHROPIC_API_KEY:-}
     volumes:
       - booklibrary_data:/app/books.db

@@ -136,7 +136,15 @@ builder.Services.Configure<AnthropicOptions>(
 // ─── JWT Authentication ─────────────────────────────────────────────────────
 var jwtSettings = builder.Configuration
     .GetSection(JwtOptions.SectionName)
-    .Get<JwtOptions>()!;
+    .Get<JwtOptions>() ?? new JwtOptions();
+
+// The signing key is a secret, so it is never in appsettings.json.
+// Fail at startup with a clear message instead of on the first login.
+if (Encoding.UTF8.GetByteCount(jwtSettings.Key) < 32)
+    throw new InvalidOperationException(
+        "Jwt:Key is missing or shorter than 32 bytes. Set it with " +
+        "'dotnet user-secrets set \"Jwt:Key\" \"<value>\"' in development, " +
+        "or the Jwt__Key environment variable elsewhere.");
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>

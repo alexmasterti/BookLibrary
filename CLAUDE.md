@@ -65,8 +65,7 @@ dotnet test
 Swagger UI is available at `http://localhost:5074/swagger` when running in Development.
 
 **Login credentials:**
-- Username: `admin`
-- Password: `BookShelf2024!`
+Set your own with `dotnet user-secrets` (`ApiCredentials:Username`, `ApiCredentials:Password`). Never commit them.
 
 **Flow:** POST `/api/auth/login` → copy `token` → click Authorize in Swagger → paste token.
 
@@ -149,12 +148,11 @@ Swagger is NOT available on Railway (Production). This is intentional.
 {
   "Cache":        { "BooksCacheDurationSeconds": 60 },
   "LibraryStats": { "IntervalSeconds": 300 },
-  "Jwt":          { "Key": "BookShelf-Dev-Secret-Key-32chars!!", "Issuer": "BookLibrary", "Audience": "BookLibraryApiClients", "ExpiryMinutes": 60 },
-  "ApiCredentials": { "Username": "admin", "Password": "BookShelf2024!" }
+  "Jwt":          { "Issuer": "BookLibrary", "Audience": "BookLibraryApiClients", "ExpiryMinutes": 60 }
 }
 ```
 
-**Production (Railway):** Set `Jwt__Key` as an environment variable — never commit a real secret.
+**Production (Railway):** Set `Jwt__Key`, `ApiCredentials__Username` and `ApiCredentials__Password` as environment variables — never commit a real secret. The app will not start without `Jwt__Key`.
 
 ---
 

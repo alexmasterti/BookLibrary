@@ -61,6 +61,17 @@ A full-stack **Blazor Server** application with a **REST API** backend, built to
 ```bash
 git clone https://github.com/alexmasterti/BookLibrary.git
 cd BookLibrary
+```
+
+Set your own signing key and login once. They stay on your machine, outside the repo:
+```bash
+dotnet user-secrets set "Jwt:Key" "<random-value-of-32-or-more-characters>"
+dotnet user-secrets set "ApiCredentials:Username" "<your-username>"
+dotnet user-secrets set "ApiCredentials:Password" "<your-password>"
+```
+
+Then start the app:
+```bash
 dotnet run
 ```
 
