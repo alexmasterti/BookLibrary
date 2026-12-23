@@ -86,8 +86,8 @@ Or set via environment variable: `Anthropic__ApiKey=sk-ant-...`
 # Get a JWT token
 POST /api/auth/login
 {
-  "username": "admin",
-  "password": "BookShelf2024!"
+  "username": "<your-username>",
+  "password": "<your-password>"
 }
 # Response: { "token": "eyJ...", "expiresAt": "..." }
 ```
